@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Night Waitlist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); max-height: 0; }
+            to { opacity: 1; transform: translateY(0); max-height: 500px; }
+        }
+        @keyframes slideUp {
+            from { opacity: 1; transform: translateY(0); max-height: 500px; }
+            to { opacity: 0; transform: translateY(-20px); max-height: 0; }
+        }
+        @keyframes smoothPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.85; }
+        }
+        @keyframes smoothGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.4); }
+            50% { box-shadow: 0 0 35px rgba(59, 130, 246, 0.8); }
+        }
+        @keyframes ultraSmooth {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 1; }
+            50% { transform: translateY(-5px) scale(1.02); opacity: 0.9; }
+        }
+        
+        @keyframes crownBounce {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            25% { transform: translateY(-5px) rotate(2deg) scale(1.05); }
+            50% { transform: translateY(-8px) rotate(0deg) scale(1.1); }
+            75% { transform: translateY(-3px) rotate(-2deg) scale(1.05); }
+        }
+        
+        @keyframes bronzeShine {
+            0%, 100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+            50% { transform: scale(1.1) rotate(5deg); filter: brightness(1.3); }
+        }
+        
+        @keyframes glowText {
+            0%, 100% { text-shadow: 0 0 10px rgba(255, 215, 0, 0.8); }
+            50% { text-shadow: 0 0 20px rgba(255, 215, 0, 1), 0 0 30px rgba(255, 215, 0, 0.8); }
+        }
+        
+        @keyframes crownGlow {
+            0%, 100% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.6); }
+            50% { box-shadow: 0 0 50px rgba(255, 215, 0, 0.9), 0 0 70px rgba(255, 215, 0, 0.6); }
+        }
+        
+        @keyframes announcementFadeIn {
+            0% { opacity: 0; transform: translateY(-50px) scale(0.8); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        .crown-bounce { animation: crownBounce 3s ease-in-out infinite; }
+        .bronze-shine { animation: bronzeShine 4s ease-in-out infinite; }
+        .glow-text { animation: glowText 2s ease-in-out infinite; }
+        .crown-glow { animation: crownGlow 3s ease-in-out infinite; }
+        .text-shadow { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); }
+        
+        .fade-in { animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .slide-in { animation: slideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .slide-down { animation: slideDown 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .slide-up { animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .smooth-pulse { animation: smoothPulse 4s infinite cubic-bezier(0.4, 0, 0.6, 1); }
+        .smooth-glow { animation: smoothGlow 3s infinite cubic-bezier(0.4, 0, 0.6, 1); }
+        .ultra-smooth { animation: ultraSmooth 5s infinite cubic-bezier(0.4, 0, 0.6, 1); }
+        
+        .announcement-fade-in {
+            animation: announcementFadeIn 3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        /* Smooth scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Enhanced Toggle switch styles */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 220px;
+            height: 44px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            border-radius: 22px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 106px;
+            height: 36px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 18px;
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 
+                0 4px 15px rgba(0, 0, 0, 0.4),
+                0 0 20px rgba(102, 126, 234, 0.3);
+            transform: translateX(0);
+        }
+        
+        .toggle-slider.prizes {
+            transform: translateX(108px);
+            background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+            box-shadow: 
+                0 4px 15px rgba(0, 0, 0, 0.4),
+                0 0 20px rgba(139, 92, 246, 0.3);
+        }
+        
+        .toggle-option {
+            position: absolute;
+            top: 0;
+            width: 110px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            z-index: 2;
+            user-select: none;
+        }
+        
+        .toggle-option.left {
+            left: 0;
+        }
+        
+        .toggle-option.right {
+            right: 0;
+        }
+        
+        .toggle-option.active {
+            color: white;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        .theme-default { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .theme-dark { background: linear-gradient(135deg, #1f2937 0%, #111827 100%); }
+        .theme-ocean { background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%); }
+        .theme-forest { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+        .theme-purple { background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%); }
+        .theme-fire { background: linear-gradient(135deg, #ff4500 0%, #ff6347 50%, #ff0000 100%); }
+        
+        .glass-effect {
+            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .enhanced-panel {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .queue-item {
+            animation: slideIn 0.5s ease-out;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .queue-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            padding: 16px 24px;
+            border-radius: 12px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transform: translateX(400px);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            max-width: 300px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.success {
+            background: rgba(34, 197, 94, 0.2);
+            border-color: rgba(34, 197, 94, 0.3);
+            color: #22c55e;
+        }
+        
+        .notification.error {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+        }
+        
+        .smooth-transition {
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .ultra-smooth-transition {
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .announcement-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.95) 0%, rgba(236, 72, 153, 0.95) 100%);
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 16px;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="theme-default min-h-screen">
+    <!-- Announcement Banner -->
+    <div id="announcementBanner" class="announcement-banner hidden">
+        <div id="announcementText"></div>
+    </div>
+
+    <!-- Auth Screen -->
+    <div id="authScreen" class="min-h-screen flex items-center justify-center p-4">
+        <div class="enhanced-panel rounded-2xl p-8 w-full max-w-md fade-in">
+            <div class="text-center mb-8">
+                <div class="mb-4 smooth-pulse">
+                    <svg class="w-16 h-16 mx-auto text-blue-300" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M7.5 6.5C7.5 8.981 9.519 11 12 11s4.5-2.019 4.5-4.5S14.481 2 12 2 7.5 4.019 7.5 6.5zM20 21h1v-1c0-3.859-3.141-7-7-7h-4c-3.859 0-7 3.141-7 7v1h17z"/>
+                    </svg>
+                </div>
+                <h1 class="text-3xl font-bold text-white mb-2">Game Night</h1>
+                <p class="text-blue-200">Join the ultimate gaming experience</p>
+            </div>
+
+            <!-- Login Form -->
+            <div id="loginForm" class="space-y-6">
+                <div>
+                    <label class="block text-white text-sm font-medium mb-2">Username</label>
+                    <input type="text" id="loginUsername" class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 smooth-transition" placeholder="Enter username">
+                </div>
+                <div>
+                    <label class="block text-white text-sm font-medium mb-2">Password</label>
+                    <input type="password" id="loginPassword" class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 smooth-transition" placeholder="Enter password">
+                </div>
+                <button onclick="login()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg smooth-transition smooth-glow">
+                    Login
+                </button>
+                <p class="text-center text-blue-200">
+                    Don't have an account? 
+                    <button onclick="toggleAuth()" class="text-blue-300 hover:text-white underline">Sign Up</button>
+                </p>
+            </div>
+
+            <!-- Sign Up Form -->
+            <div id="signupForm" class="space-y-6 hidden">
+                <div>
+                    <label class="block text-white text-sm font-medium mb-2">Username</label>
+                    <input type="text" id="signupUsername" class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 smooth-transition" placeholder="Choose username">
+                </div>
+                <div>
+                    <label class="block text-white text-sm font-medium mb-2">Password</label>
+                    <input type="password" id="signupPassword" class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 smooth-transition" placeholder="Create password">
+                </div>
+                <button onclick="signup()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg smooth-transition smooth-glow">
+                    Create Account
+                </button>
+                <p class="text-center text-blue-200">
+                    Already have an account? 
+                    <button onclick="toggleAuth()" class="text-blue-300 hover:text-white underline">Login</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="hidden min-h-screen">
+        <!-- Header -->
+        <header class="glass-effect p-4 border-b border-white/20" style="margin-top: 0;">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="text-blue-300 smooth-pulse">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M21.58 16.09l-1.09-7.66A3.996 3.996 0 0 0 16.53 5H7.47C5.48 5 3.79 6.46 3.51 8.43l-1.09 7.66C2.2 17.63 3.39 19 4.94 19h0c.68 0 1.32-.27 1.8-.75L9 16h6l2.26 2.25c.48.48 1.12.75 1.8.75h0c1.55 0 2.74-1.37 2.52-2.91zM11 11H9V9h2v2zm4 0h-2V9h2v2z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-white">Game Night</h1>
+                        <p class="text-blue-200 text-sm">Welcome, <span id="currentUser"></span>!</p>
+                    </div>
+                </div>
+                <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg smooth-transition">
+                    Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="pb-20 overflow-y-auto custom-scrollbar" style="height: calc(100vh - 140px);">
+            <!-- Home Tab -->
+            <div id="homeTab" class="p-6">
+                <div class="max-w-2xl mx-auto">
+                    <div class="text-center mb-8">
+                        <div class="mb-4">
+                            <svg class="w-12 h-12 mx-auto text-blue-300 smooth-pulse" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                            </svg>
+                        </div>
+                        <h2 class="text-2xl font-bold text-white mb-2">Welcome to Game Night</h2>
+                        <p class="text-blue-200">Your gateway to fun, friends, and amazing prizes!</p>
+                    </div>
+
+                    <!-- Live Status -->
+                    <div class="enhanced-panel rounded-xl p-6 mb-6">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+                                <span class="text-white font-medium">Live Status</span>
+                            </div>
+                            <div class="text-green-300 text-sm">
+                                <span id="onlineCount">0</span> online • <span id="queueCountHome">0</span> in queue
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Section -->
+                    <div class="space-y-4">
+                        <div class="enhanced-panel rounded-xl overflow-hidden">
+                            <button onclick="toggleFAQ('faq1')" class="w-full p-6 text-left flex items-center justify-between hover:bg-white/5 smooth-transition">
+                                <div class="flex items-center space-x-3">
+                                    <svg class="w-6 h-6 text-blue-300" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                                    </svg>
+                                    <span class="text-white font-medium">What is Game Night?</span>
+                                </div>
+                                <svg id="faq1-icon" class="w-5 h-5 text-blue-300 smooth-transition" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+                                </svg>
+                            </button>
+                            <div id="faq1-content" class="hidden px-6 pb-6">
+                                <div class="bg-white/5 rounded-lg p-4">
+                                    <p class="text-blue-200 leading-relaxed">
+                                        Game Night is a fun and friendly way of winning Robux and making friends! Join our community for exciting games, competitions, and social events where you can earn amazing prizes while connecting with fellow gamers.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="enhanced-panel rounded-xl overflow-hidden">
+                            <button onclick="toggleFAQ('faq2')" class="w-full p-6 text-left flex items-center justify-between hover:bg-white/5 smooth-transition">
+                                <div class="flex items-center space-x-3">
+                                    <svg class="w-6 h-6 text-green-400" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                                    </svg>
+                                    <span class="text-white font-medium">Is it free to play?</span>
+                                </div>
+                                <svg id="faq2-icon" class="w-5 h-5 text-blue-300 smooth-transition" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+                                </svg>
+                            </button>
+                            <div id="faq2-content" class="hidden px-6 pb-6">
+                                <div class="bg-white/5 rounded-lg p-4">
+                                    <p class="text-blue-200 leading-relaxed">
+                                        Yes! Game Night offers completely free methods of playing and winning. You can participate in all our events, games, and competitions without spending any money.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="enhanced-panel rounded-xl overflow-hidden">
+                            <button onclick="toggleFAQ('faq3')" class="w-full p-6 text-left flex items-center justify-between hover:bg-white/5 smooth-transition">
+                                <div class="flex items-center space-x-3">
+                                    <svg class="w-6 h-6 text-purple-400" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                                    </svg>
+                                    <span class="text-white font-medium">How do I get started?</span>
+                                </div>
+                                <svg id="faq3-icon" class="w-5 h-5 text-blue-300 smooth-transition" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+                                </svg>
+                            </button>
+                            <div id="faq3-content" class="hidden px-6 pb-6">
+                                <div class="bg-white/5 rounded-lg p-4">
+                                    <p class="text-blue-200 leading-relaxed">
+                                        Getting started is easy! Simply join our waitlist to participate in the next game night session. Once you're in, you'll be able to join games, compete for prizes, and connect with our amazing community.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Waitlist Tab -->
+            <div id="waitlistTab" class="p-6 hidden">
+                <div class="max-w-2xl mx-auto">
+                    <div class="text-center mb-8">
+                        <div class="mb-4">
+                            <svg class="w-12 h-12 mx-auto text-blue-300 smooth-pulse" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        </div>
+                        <h2 class="text-2xl font-bold text-white mb-2">Game Night Waitlist</h2>
+                        <p class="text-blue-200">Join the queue for tonight's epic gaming session!</p>
+                    </div>
+
+                    <!-- Join/Leave Buttons -->
+                    <div class="text-center mb-8">
+                        <button id="joinBtn" onclick="joinQueue()" class="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-4 px-8 rounded-full text-lg smooth-transition smooth-glow">
+                            Join Waitlist
+                        </button>
+                        <button id="leaveBtn" onclick="leaveQueue()" class="hidden bg-red-600 hover:bg-red-700 text-white font-bold py-4 px-8 rounded-full text-lg smooth-transition">
+                            Leave Queue
+                        </button>
+                    </div>
+
+                    <!-- Current Queue -->
+                    <div class="enhanced-panel rounded-xl p-6">
+                        <h3 class="text-lg font-bold text-white mb-4">
+                            Current Queue (<span id="queueCount">0</span>)
+                        </h3>
+                        <div id="queueList" class="space-y-3 max-h-96 overflow-y-auto custom-scrollbar">
+                            <!-- Queue items will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prizes Tab -->
+            <div id="prizesTab" class="p-6 hidden">
+                <div class="max-w-2xl mx-auto">
+                    <div class="text-center mb-8">
+                        <div class="mb-4">
+                            <svg class="w-12 h-12 mx-auto text-yellow-400 smooth-pulse" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </div>
+                        <h2 class="text-2xl font-bold text-white mb-2">Amazing Prizes</h2>
+                        <p class="text-blue-200">Win incredible Robux rewards and exclusive items!</p>
+                    </div>
+
+                    <!-- Next Game Night Timer -->
+                    <div class="enhanced-panel rounded-xl p-6 mb-6 ultra-smooth">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-8 h-8 text-red-400 smooth-pulse" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+                                </svg>
+                                <h3 class="text-xl font-bold text-white">Next Game Night</h3>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-lg text-blue-200 mb-2">Next Saturday • <span id="localTime">9:00 PM</span></div>
+                            <div class="text-sm text-green-300 mb-4" id="timezoneInfo">Loading your timezone...</div>
+                            <div class="grid grid-cols-4 gap-4 max-w-md mx-auto">
+                                <div class="bg-white/10 rounded-lg p-3 text-center ultra-smooth-transition hover:bg-white/20">
+                                    <div class="text-2xl font-bold text-white" id="countdownDays">0</div>
+                                    <div class="text-xs text-blue-200">Days</div>
+                                </div>
+                                <div class="bg-white/10 rounded-lg p-3 text-center ultra-smooth-transition hover:bg-white/20">
+                                    <div class="text-2xl font-bold text-white" id="countdownHours">0</div>
+                                    <div class="text-xs text-blue-200">Hours</div>
+                                </div>
+                                <div class="bg-white/10 rounded-lg p-3 text-center ultra-smooth-transition hover:bg-white/20">
+                                    <div class="text-2xl font-bold text-white" id="countdownMinutes">0</div>
+                                    <div class="text-xs text-blue-200">Minutes</div>
+                                </div>
+                                <div class="bg-white/10 rounded-lg p-3 text-center ultra-smooth-transition hover:bg-white/20">
+                                    <div class="text-2xl font-bold text-white" id="countdownSeconds">0</div>
+                                    <div class="text-xs text-blue-200">Seconds</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Leaderboard Toggle -->
+                    <div class="enhanced-panel rounded-xl p-6 mb-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xl font-bold text-white">Leaderboard</h3>
+                            <div class="toggle-switch">
+                                <div class="toggle-slider" id="toggleSlider"></div>
+                                <div class="toggle-option left" onclick="toggleLeaderboard('users')">All Users</div>
+                                <div class="toggle-option right" onclick="toggleLeaderboard('prizes')">Prizes</div>
+                            </div>
+                        </div>
+                        
+                        <!-- All Users View -->
+                        <div id="usersLeaderboard" class="slide-down" style="transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+                            <div class="space-y-4">
+                                <div class="text-center text-blue-200 py-8">
+                                    <svg class="w-12 h-12 mx-auto mb-4 text-blue-300" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zM4 18v-4h3v4h2v-7.5c0-.83.67-1.5 1.5-1.5S12 9.67 12 10.5V18h2v-4h3v4h2V8.5c0-1.93-1.57-3.5-3.5-3.5S12 6.57 12 8.5V18H4z"/>
+                                    </svg>
+                                    <p class="text-lg font-medium">All Users Leaderboard</p>
+                                    <p class="text-sm mt-2">Rankings based on participation and wins</p>
+                                </div>
+                                <div id="usersList" class="space-y-3 max-h-64 overflow-y-auto custom-scrollbar">
+                                    <!-- Users will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Prizes View -->
+                        <div id="prizesLeaderboard" class="hidden" style="transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+                            <!-- Top 3 Podium with Enhanced Effects -->
+                            <div class="grid grid-cols-3 gap-4 mb-6">
+                                <!-- 2nd Place -->
+                                <div class="bg-gradient-to-br from-purple-500/30 to-indigo-600/30 rounded-lg p-4 text-center border-2 border-purple-400/50 ultra-smooth-transition hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/30 relative overflow-hidden">
+                                    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-purple-400/20 to-transparent animate-pulse"></div>
+                                    <div class="relative z-10">
+                                        <div class="text-4xl mb-2 animate-bounce">🥈</div>
+                                        <div class="text-lg font-bold text-purple-300 mb-2">2nd Place</div>
+                                        <div class="text-purple-400 font-bold text-lg">Special Role</div>
+                                        <div class="text-blue-200 text-sm mt-1">Discord + Perks</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- 1st Place (Elevated with Crown Effect) -->
+                                <div class="bg-gradient-to-br from-yellow-500/40 to-amber-600/40 rounded-lg p-6 text-center border-3 border-yellow-400/70 ultra-smooth-transition hover:scale-110 transform -translate-y-2 relative overflow-hidden crown-glow">
+                                    <div class="absolute inset-0 bg-gradient-to-r from-yellow-400/20 via-amber-300/30 to-yellow-400/20 animate-pulse"></div>
+                                    <div class="absolute -top-2 -left-2 w-4 h-4 bg-yellow-400 rounded-full animate-ping"></div>
+                                    <div class="absolute -top-2 -right-2 w-4 h-4 bg-yellow-400 rounded-full animate-ping" style="animation-delay: 0.5s;"></div>
+                                    <div class="relative z-10">
+                                        <div class="text-6xl mb-2 crown-bounce">👑</div>
+                                        <div class="text-2xl font-bold text-yellow-300 mb-2 text-shadow">CHAMPION</div>
+                                        <div class="text-4xl font-bold text-yellow-400 mb-2 glow-text">50 R$</div>
+                                        <div class="text-yellow-200 text-sm font-medium">Ultimate Winner</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- 3rd Place -->
+                                <div class="bg-gradient-to-br from-orange-500/30 to-red-600/30 rounded-lg p-4 text-center border-2 border-orange-400/50 ultra-smooth-transition hover:scale-105 hover:shadow-2xl hover:shadow-orange-500/30 relative overflow-hidden">
+                                    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-orange-400/20 to-transparent animate-pulse"></div>
+                                    <div class="relative z-10">
+                                        <div class="text-4xl mb-2 bronze-shine">🥉</div>
+                                        <div class="text-lg font-bold text-orange-300 mb-2">3rd Place</div>
+                                        <div class="text-orange-400 font-bold text-lg">50 R$</div>
+                                        <div class="text-blue-200 text-sm mt-1">Bronze Champion</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Prize Effects Message -->
+                            <div class="text-center mb-6">
+                                <div class="inline-flex items-center space-x-2 bg-gradient-to-r from-purple-600/20 to-pink-600/20 rounded-full px-6 py-3 border border-purple-400/30">
+                                    <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                                    <span class="text-white font-medium">✨ Enhanced rewards with special effects! ✨</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Special Events -->
+                    <div class="enhanced-panel rounded-xl p-6">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <svg class="w-8 h-8 text-red-400" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 11H7v9h2v-9zm4 0h-2v9h2v-9zm4 0h-2v9h2v-9zm2-7v2H4V4h3.5l1-1h7l1 1H20zm-2 4H5v12c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V8z"/>
+                                <circle cx="12" cy="6" r="2"/>
+                            </svg>
+                            <h3 class="text-xl font-bold text-white">Special Events</h3>
+                        </div>
+                        <div class="bg-gradient-to-r from-red-500/20 to-pink-500/20 rounded-lg p-6 text-center">
+                            <div class="text-3xl font-bold text-red-400 mb-2">200+ R$</div>
+                            <div class="text-white font-medium mb-2">Mega Jackpot Events</div>
+                            <div class="text-blue-200 text-sm">Special holiday tournaments and community milestones</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settingsTab" class="p-6 hidden">
+                <div class="max-w-2xl mx-auto">
+                    <div class="text-center mb-8">
+                        <div class="mb-4">
+                            <svg class="w-12 h-12 mx-auto text-blue-300 smooth-pulse" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.82,11.69,4.82,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/>
+                            </svg>
+                        </div>
+                        <h2 class="text-2xl font-bold text-white mb-2">Settings & Themes</h2>
+                        <p class="text-blue-200">Customize your Game Night experience</p>
+                    </div>
+
+                    <!-- Theme Selection -->
+                    <div class="enhanced-panel rounded-xl p-6 mb-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-bold text-white flex items-center">
+                                <svg class="w-6 h-6 mr-2 text-purple-400 smooth-pulse" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8z"/>
+                                </svg>
+                                Theme Customization
+                            </h3>
+                            <div class="text-sm text-green-300" id="currentThemeDisplay">Default Blue</div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                            <button onclick="selectTheme('default')" class="theme-option p-4 rounded-lg border-2 border-transparent hover:border-blue-400 smooth-transition">
+                                <div class="w-full h-16 rounded-lg mb-2" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                                <div class="text-white text-sm font-medium">Default Blue</div>
+                            </button>
+                            <button onclick="selectTheme('dark')" class="theme-option p-4 rounded-lg border-2 border-transparent hover:border-blue-400 smooth-transition">
+                                <div class="w-full h-16 bg-gray-900 rounded-lg mb-2"></div>
+                                <div class="text-white text-sm font-medium">Dark Mode</div>
+                            </button>
+                            <button onclick="selectTheme('ocean')" class="theme-option p-4 rounded-lg border-2 border-transparent hover:border-blue-400 smooth-transition">
+                                <div class="w-full h-16 rounded-lg mb-2" style="background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);"></div>
+                                <div class="text-white text-sm font-medium">Ocean</div>
+                            </button>
+                            <button onclick="selectTheme('forest')" class="theme-option p-4 rounded-lg border-2 border-transparent hover:border-blue-400 smooth-transition">
+                                <div class="w-full h-16 rounded-lg mb-2" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);"></div>
+                                <div class="text-white text-sm font-medium">Forest</div>
+                            </button>
+                            <button onclick="selectTheme('purple')" class="theme-option p-4 rounded-lg border-2 border-transparent hover:border-blue-400 smooth-transition">
+                                <div class="w-full h-16 rounded-lg mb-2" style="background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%);"></div>
+                                <div class="text-white text-sm font-medium">Purple</div>
+                            </button>
+                            <button onclick="selectTheme('fire')" class="theme-option p-4 rounded-lg border-2 border-transparent hover:border-blue-400 smooth-transition">
+                                <div class="w-full h-16 rounded-lg mb-2 bg-gradient-to-r from-red-600 via-orange-500 to-yellow-400 relative overflow-hidden">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-transparent via-white/20 to-transparent animate-pulse"></div>
+                                </div>
+                                <div class="text-white text-sm font-medium">Fire</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Owner Panel Tab -->
+            <div id="ownerTab" class="p-6 hidden">
+                <div class="max-w-6xl mx-auto">
+                    <div class="text-center mb-8">
+                        <div class="mb-4">
+                            <svg class="w-12 h-12 mx-auto text-red-400 smooth-pulse" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                        </div>
+                        <h2 class="text-3xl font-bold text-white mb-2">Sam's Command Center</h2>
+                        <p class="text-blue-200">Complete control over Game Night operations</p>
+                        <div class="text-sm text-green-300 mt-2">🔴 Live Dashboard • Multi-device sync enabled</div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                        <button onclick="clearQueue()" class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-lg ultra-smooth-transition hover:scale-105">
+                            Clear Queue
+                        </button>
+                        <button onclick="startGameNight()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg ultra-smooth-transition hover:scale-105">
+                            Start Game Night
+                        </button>
+                        <button onclick="sendAnnouncement()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg ultra-smooth-transition hover:scale-105">
+                            Send Announcement
+                        </button>
+                        <button onclick="exportData()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-4 rounded-lg ultra-smooth-transition hover:scale-105">
+                            Export Data
+                        </button>
+                    </div>
+
+                    <!-- Enhanced Stats Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                        <div class="enhanced-panel rounded-xl p-6 text-center ultra-smooth">
+                            <div class="text-3xl font-bold text-white" id="totalUsers">0</div>
+                            <div class="text-blue-200">Total Users</div>
+                            <div class="text-xs text-green-300 mt-1">All time</div>
+                        </div>
+                        <div class="enhanced-panel rounded-xl p-6 text-center ultra-smooth">
+                            <div class="text-3xl font-bold text-white" id="queueLength">0</div>
+                            <div class="text-blue-200">In Queue</div>
+                            <div class="text-xs text-yellow-300 mt-1">Waiting</div>
+                        </div>
+                        <div class="enhanced-panel rounded-xl p-6 text-center ultra-smooth">
+                            <div class="text-3xl font-bold text-white" id="onlineUsers">0</div>
+                            <div class="text-blue-200">Online Now</div>
+                            <div class="text-xs text-green-300 mt-1">Active</div>
+                        </div>
+                        <div class="enhanced-panel rounded-xl p-6 text-center ultra-smooth">
+                            <div class="text-3xl font-bold text-white" id="serverUptime">0h</div>
+                            <div class="text-blue-200">Uptime</div>
+                            <div class="text-xs text-blue-300 mt-1">Running</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- User Management -->
+                        <div class="enhanced-panel rounded-xl p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-lg font-bold text-white">User Management</h3>
+                                <button onclick="refreshUsers()" class="text-blue-300 hover:text-white ultra-smooth-transition">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div id="userActivityList" class="space-y-3 max-h-96 overflow-y-auto custom-scrollbar">
+                                <!-- User activity will be populated here -->
+                            </div>
+                        </div>
+
+                        <!-- Queue Control -->
+                        <div class="enhanced-panel rounded-xl p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-lg font-bold text-white">Queue Control</h3>
+                                <div class="text-sm text-green-300">Live Queue</div>
+                            </div>
+                            <div id="ownerQueueList" class="space-y-3 max-h-96 overflow-y-auto custom-scrollbar">
+                                <!-- Queue management will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- System Logs -->
+                    <div class="enhanced-panel rounded-xl p-6 mt-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-bold text-white">System Activity Log</h3>
+                            <button onclick="clearLogs()" class="text-red-300 hover:text-red-100 ultra-smooth-transition text-sm">Clear Logs</button>
+                        </div>
+                        <div id="systemLogs" class="bg-black/30 rounded-lg p-4 font-mono text-sm text-green-300 max-h-48 overflow-y-auto custom-scrollbar">
+                            <div>[SYSTEM] Game Night Dashboard initialized</div>
+                            <div>[INFO] Multi-device sync enabled</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="fixed bottom-0 left-0 right-0 glass-effect border-t border-white/20">
+            <div class="flex justify-around py-3">
+                <button onclick="switchTab('home')" id="homeNavBtn" class="flex flex-col items-center space-y-1 text-white smooth-transition">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                    </svg>
+                    <span class="text-xs">Home</span>
+                </button>
+                <button onclick="switchTab('waitlist')" id="waitlistNavBtn" class="flex flex-col items-center space-y-1 text-blue-300 hover:text-white smooth-transition">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                    <span class="text-xs">Waitlist</span>
+                </button>
+                <button onclick="switchTab('prizes')" id="prizesNavBtn" class="flex flex-col items-center space-y-1 text-blue-300 hover:text-white smooth-transition">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                    <span class="text-xs">Prizes</span>
+                </button>
+                <button onclick="switchTab('settings')" id="settingsNavBtn" class="flex flex-col items-center space-y-1 text-blue-300 hover:text-white smooth-transition">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.82,11.69,4.82,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/>
+                    </svg>
+                    <span class="text-xs">Settings</span>
+                </button>
+                <button onclick="switchTab('owner')" id="ownerNavBtn" class="flex flex-col items-center space-y-1 text-blue-300 hover:text-white smooth-transition hidden">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M5 16L3 5h5.5l1.5 5 1.5-5H17l-2 11H5zm2.5-7L6 15h8l1.5-6H7.5z"/>
+                    </svg>
+                    <span class="text-xs">Owner</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <div id="notificationText"></div>
+    </div>
+
+    <!-- Modals -->
+    <div id="joinModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 hidden z-50">
+        <div class="enhanced-panel rounded-2xl p-8 w-full max-w-md">
+            <h3 class="text-xl font-bold text-white mb-4">Join Game Night Queue</h3>
+            <p class="text-blue-200 mb-6">Are you ready to join the waitlist for tonight's gaming session?</p>
+            <div class="flex space-x-4">
+                <button onclick="confirmJoin()" class="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg smooth-transition">
+                    Yes, Join Queue!
+                </button>
+                <button onclick="closeModal('joinModal')" class="flex-1 bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-4 rounded-lg smooth-transition">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="leaveModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 hidden z-50">
+        <div class="enhanced-panel rounded-2xl p-8 w-full max-w-md">
+            <h3 class="text-xl font-bold text-white mb-4">Leave Queue</h3>
+            <p class="text-blue-200 mb-6">Are you sure you want to leave the waitlist?</p>
+            <div class="flex space-x-4">
+                <button onclick="confirmLeave()" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-lg smooth-transition">
+                    Yes, Leave
+                </button>
+                <button onclick="closeModal('leaveModal')" class="flex-1 bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-4 rounded-lg smooth-transition">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Database simulation using localStorage with live sync
+        class GameNightDB {
+            constructor() {
+                this.storageKey = 'gamenight_db';
+                this.syncInterval = 1000; // Sync every second for live updates
+                this.init();
+            }
+            
+            init() {
+                // Initialize database structure
+                if (!localStorage.getItem(this.storageKey)) {
+                    this.saveData({
+                        users: {},
+                        queue: [],
+                        onlineUsers: {},
+                        announcements: [],
+                        serverStartTime: new Date().toISOString()
+                    });
+                }
+                
+                // Start live sync
+                setInterval(() => this.syncData(), this.syncInterval);
+            }
+            
+            getData() {
+                try {
+                    return JSON.parse(localStorage.getItem(this.storageKey)) || {};
+                } catch (e) {
+                    console.error('Error parsing database:', e);
+                    return {};
+                }
+            }
+            
+            saveData(data) {
+                try {
+                    localStorage.setItem(this.storageKey, JSON.stringify(data));
+                    // Trigger storage event for cross-tab sync
+                    window.dispatchEvent(new StorageEvent('storage', {
+                        key: this.storageKey,
+                        newValue: JSON.stringify(data)
+                    }));
+                } catch (e) {
+                    console.error('Error saving to database:', e);
+                }
+            }
+            
+            syncData() {
+                // This would normally sync with a real server
+                // For now, it just triggers UI updates
+                if (currentUser) {
+                    updateDisplay();
+                }
+            }
+            
+            addUser(username, password) {
+                const data = this.getData();
+                if (data.users[username]) {
+                    return { success: false, message: 'Username already exists' };
+                }
+                
+                data.users[username] = {
+                    username: username,
+                    password: password, // In real app, this would be hashed
+                    joinedAt: new Date().toISOString(),
+                    isOnline: true,
+                    lastSeen: new Date().toISOString()
+                };
+                
+                data.onlineUsers[username] = new Date().toISOString();
+                this.saveData(data);
+                return { success: true };
+            }
+            
+            validateUser(username, password) {
+                const data = this.getData();
+                const user = data.users[username];
+                
+                if (!user || user.password !== password) {
+                    return { success: false, message: 'Invalid username or password' };
+                }
+                
+                // Update online status
+                data.onlineUsers[username] = new Date().toISOString();
+                user.isOnline = true;
+                user.lastSeen = new Date().toISOString();
+                this.saveData(data);
+                
+                return { success: true, isOwner: username.toLowerCase() === 'sam' };
+            }
+            
+            setUserOffline(username) {
+                const data = this.getData();
+                if (data.users[username]) {
+                    data.users[username].isOnline = false;
+                    data.users[username].lastSeen = new Date().toISOString();
+                    delete data.onlineUsers[username];
+                    
+                    // Remove from queue if present
+                    data.queue = data.queue.filter(user => user.username !== username);
+                    this.saveData(data);
+                }
+            }
+            
+            joinQueue(username) {
+                const data = this.getData();
+                
+                // Check if already in queue
+                if (data.queue.some(user => user.username === username)) {
+                    return { success: false, message: 'Already in queue' };
+                }
+                
+                data.queue.push({
+                    username: username,
+                    joinedAt: new Date().toISOString(),
+                    position: data.queue.length + 1
+                });
+                
+                this.saveData(data);
+                return { success: true };
+            }
+            
+            leaveQueue(username) {
+                const data = this.getData();
+                const initialLength = data.queue.length;
+                
+                data.queue = data.queue.filter(user => user.username !== username);
+                
+                // Update positions
+                data.queue.forEach((user, index) => {
+                    user.position = index + 1;
+                });
+                
+                this.saveData(data);
+                return { success: data.queue.length < initialLength };
+            }
+            
+            clearQueue() {
+                const data = this.getData();
+                data.queue = [];
+                this.saveData(data);
+            }
+            
+            addAnnouncement(message, author) {
+                const data = this.getData();
+                data.announcements.push({
+                    message: message,
+                    author: author,
+                    timestamp: new Date().toISOString()
+                });
+                
+                // Keep only last 10 announcements
+                if (data.announcements.length > 10) {
+                    data.announcements = data.announcements.slice(-10);
+                }
+                
+                this.saveData(data);
+            }
+        }
+
+        // Global state
+        let currentUser = null;
+        let isOwner = false;
+        let db = new GameNightDB();
+        let currentLeaderboardView = 'users';
+        let systemLogs = [];
+        let userTimezone = '';
+        let userLocation = '';
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSavedTheme();
+            startCountdown();
+            detectTimezone();
+            switchTab('home');
+            initializeToggle();
+            
+            // Listen for storage changes (multi-device sync)
+            window.addEventListener('storage', function(e) {
+                if (e.key === db.storageKey) {
+                    updateDisplay();
+                }
+            });
+            
+            addSystemLog('SYSTEM', 'Game Night Dashboard initialized');
+            addSystemLog('INFO', 'Multi-device sync enabled');
+        });
+        
+        function initializeToggle() {
+            const leftOption = document.querySelector('.toggle-option.left');
+            if (leftOption) {
+                leftOption.classList.add('active');
+            }
+        }
+
+        // Authentication with database validation
+        function toggleAuth() {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            
+            if (loginForm.classList.contains('hidden')) {
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+            } else {
+                loginForm.classList.add('hidden');
+                signupForm.classList.remove('hidden');
+            }
+        }
+
+        function login() {
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            
+            if (!username || !password) {
+                showNotification('Please fill in all fields', 'error');
+                return;
+            }
+            
+            const result = db.validateUser(username, password);
+            
+            if (!result.success) {
+                showNotification(result.message, 'error');
+                return;
+            }
+            
+            currentUser = username;
+            isOwner = result.isOwner;
+            
+            if (isOwner) {
+                document.getElementById('ownerNavBtn').classList.remove('hidden');
+            }
+            
+            document.getElementById('currentUser').textContent = username;
+            document.getElementById('authScreen').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+            
+            showNotification(`Welcome ${username}!`, 'success');
+            updateDisplay();
+            addSystemLog('USER', `${username} logged in`);
+        }
+
+        function signup() {
+            const username = document.getElementById('signupUsername').value.trim();
+            const password = document.getElementById('signupPassword').value.trim();
+            
+            if (!username || !password) {
+                showNotification('Please fill in all fields', 'error');
+                return;
+            }
+            
+            if (username.length < 3) {
+                showNotification('Username must be at least 3 characters', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showNotification('Password must be at least 6 characters', 'error');
+                return;
+            }
+            
+            const result = db.addUser(username, password);
+            
+            if (!result.success) {
+                showNotification(result.message, 'error');
+                return;
+            }
+            
+            currentUser = username;
+            document.getElementById('currentUser').textContent = username;
+            document.getElementById('authScreen').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+            
+            showNotification(`Account created! Welcome ${username}!`, 'success');
+            updateDisplay();
+            addSystemLog('USER', `${username} signed up`);
+        }
+
+        function logout() {
+            if (currentUser) {
+                db.setUserOffline(currentUser);
+                addSystemLog('USER', `${currentUser} logged out`);
+            }
+            
+            currentUser = null;
+            isOwner = false;
+            document.getElementById('ownerNavBtn').classList.add('hidden');
+            document.getElementById('authScreen').classList.remove('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+            
+            // Reset forms
+            document.getElementById('loginUsername').value = '';
+            document.getElementById('loginPassword').value = '';
+            document.getElementById('signupUsername').value = '';
+            document.getElementById('signupPassword').value = '';
+            
+            updateDisplay();
+        }
+
+        // Queue management with database
+        function joinQueue() {
+            if (!currentUser) return;
+            showModal('joinModal');
+        }
+
+        function confirmJoin() {
+            closeModal('joinModal');
+            
+            const result = db.joinQueue(currentUser);
+            
+            if (!result.success) {
+                showNotification(result.message, 'error');
+                return;
+            }
+            
+            document.getElementById('joinBtn').classList.add('hidden');
+            document.getElementById('leaveBtn').classList.remove('hidden');
+            
+            showNotification('Successfully joined the queue!', 'success');
+            addSystemLog('QUEUE', `${currentUser} joined the queue`);
+            updateDisplay();
+        }
+
+        function leaveQueue() {
+            showModal('leaveModal');
+        }
+
+        function confirmLeave() {
+            closeModal('leaveModal');
+            
+            const result = db.leaveQueue(currentUser);
+            
+            if (result.success) {
+                document.getElementById('joinBtn').classList.remove('hidden');
+                document.getElementById('leaveBtn').classList.add('hidden');
+                
+                showNotification('Left the queue', 'success');
+                addSystemLog('QUEUE', `${currentUser} left the queue`);
+                updateDisplay();
+            }
+        }
+
+        // Enhanced Leaderboard toggle functionality
+        function toggleLeaderboard(view) {
+            const slider = document.getElementById('toggleSlider');
+            const usersBoard = document.getElementById('usersLeaderboard');
+            const prizesBoard = document.getElementById('prizesLeaderboard');
+            const leftOption = document.querySelector('.toggle-option.left');
+            const rightOption = document.querySelector('.toggle-option.right');
+            
+            currentLeaderboardView = view;
+            
+            if (view === 'prizes') {
+                slider.classList.add('prizes');
+                leftOption.classList.remove('active');
+                rightOption.classList.add('active');
+                
+                // Ultra smooth transition with stagger effect
+                usersBoard.style.transform = 'translateX(-30px)';
+                usersBoard.style.opacity = '0';
+                
+                setTimeout(() => {
+                    usersBoard.classList.add('hidden');
+                    prizesBoard.classList.remove('hidden');
+                    prizesBoard.style.transform = 'translateX(30px)';
+                    prizesBoard.style.opacity = '0';
+                    
+                    // Animate in
+                    setTimeout(() => {
+                        prizesBoard.style.transform = 'translateX(0)';
+                        prizesBoard.style.opacity = '1';
+                    }, 50);
+                }, 200);
+                
+            } else {
+                slider.classList.remove('prizes');
+                leftOption.classList.add('active');
+                rightOption.classList.remove('active');
+                
+                // Ultra smooth transition with stagger effect
+                prizesBoard.style.transform = 'translateX(30px)';
+                prizesBoard.style.opacity = '0';
+                
+                setTimeout(() => {
+                    prizesBoard.classList.add('hidden');
+                    usersBoard.classList.remove('hidden');
+                    usersBoard.style.transform = 'translateX(-30px)';
+                    usersBoard.style.opacity = '0';
+                    
+                    // Animate in
+                    setTimeout(() => {
+                        usersBoard.style.transform = 'translateX(0)';
+                        usersBoard.style.opacity = '1';
+                    }, 50);
+                }, 200);
+            }
+            
+            updateUsersLeaderboard();
+        }
+
+        function updateUsersLeaderboard() {
+            const usersList = document.getElementById('usersList');
+            const data = db.getData();
+            const users = Object.values(data.users || {}).sort((a, b) => new Date(b.lastSeen) - new Date(a.lastSeen));
+            
+            if (users.length === 0) {
+                usersList.innerHTML = '<div class="text-center text-blue-200 py-8">No users yet. Be the first to join!</div>';
+                return;
+            }
+            
+            usersList.innerHTML = users.map((user, index) => `
+                <div class="enhanced-panel rounded-lg p-4 flex items-center justify-between ultra-smooth-transition hover:bg-white/10">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-sm">
+                            ${index + 1}
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-3 h-3 rounded-full ${user.isOnline ? 'bg-green-400 animate-pulse' : 'bg-gray-400'}"></div>
+                            <div>
+                                <div class="text-white font-medium">${user.username}</div>
+                                <div class="text-blue-200 text-sm">
+                                    ${user.isOnline ? 'Online now' : `Last seen ${formatTime(new Date(user.lastSeen))}`}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-blue-200 text-sm">
+                        ${data.queue.some(q => q.username === user.username) ? '🎮 In Queue' : '⏸️ Idle'}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Theme management
+        function selectTheme(theme) {
+            document.body.className = `theme-${theme} min-h-screen`;
+            localStorage.setItem('selectedTheme', theme);
+            
+            // Update theme option borders
+            document.querySelectorAll('.theme-option').forEach(option => {
+                option.classList.remove('border-blue-400');
+                option.classList.add('border-transparent');
+            });
+            
+            event.target.closest('.theme-option').classList.remove('border-transparent');
+            event.target.closest('.theme-option').classList.add('border-blue-400');
+            
+            // Update current theme display
+            const themeNames = {
+                'default': 'Default Blue',
+                'dark': 'Dark Mode',
+                'ocean': 'Ocean',
+                'forest': 'Forest',
+                'purple': 'Purple',
+                'fire': 'Fire Animation'
+            };
+            
+            document.getElementById('currentThemeDisplay').textContent = themeNames[theme] || theme;
+            showNotification(`Theme changed to ${themeNames[theme] || theme}`, 'success');
+            addSystemLog('USER', `Theme changed to ${theme} by ${currentUser}`);
+        }
+
+        function loadSavedTheme() {
+            const savedTheme = localStorage.getItem('selectedTheme') || 'default';
+            document.body.className = `theme-${savedTheme} min-h-screen`;
+        }
+
+        // Tab management
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('[id$="Tab"]').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName + 'Tab').classList.remove('hidden');
+            
+            // Update navigation
+            document.querySelectorAll('[id$="NavBtn"]').forEach(btn => {
+                btn.classList.remove('text-white');
+                btn.classList.add('text-blue-300');
+            });
+            
+            document.getElementById(tabName + 'NavBtn').classList.remove('text-blue-300');
+            document.getElementById(tabName + 'NavBtn').classList.add('text-white');
+        }
+
+        // Modal management
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        // Notifications
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            
+            notificationText.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Display updates with real database data
+        function updateDisplay() {
+            updateQueueDisplay();
+            updateOwnerDashboard();
+            updateButtonStates();
+            updateUsersLeaderboard();
+            updateLiveStatus();
+        }
+
+        function updateLiveStatus() {
+            const data = db.getData();
+            const onlineCount = Object.keys(data.onlineUsers || {}).length;
+            const queueCount = (data.queue || []).length;
+            
+            document.getElementById('onlineCount').textContent = onlineCount;
+            document.getElementById('queueCountHome').textContent = queueCount;
+        }
+
+        function updateQueueDisplay() {
+            const queueList = document.getElementById('queueList');
+            const queueCount = document.getElementById('queueCount');
+            const data = db.getData();
+            const queue = data.queue || [];
+            
+            queueCount.textContent = queue.length;
+            
+            if (queue.length === 0) {
+                queueList.innerHTML = '<div class="text-center text-blue-200 py-8">No one in queue yet. Be the first to join!</div>';
+                return;
+            }
+            
+            queueList.innerHTML = queue.map((user, index) => `
+                <div class="queue-item glass-effect rounded-lg p-4 flex items-center justify-between ${index === 0 ? 'ring-2 ring-blue-400' : ''}">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-sm">
+                            ${index + 1}
+                        </div>
+                        <div>
+                            <div class="text-white font-medium">${user.username}</div>
+                            <div class="text-blue-200 text-sm">Joined ${formatTime(new Date(user.joinedAt))}</div>
+                        </div>
+                    </div>
+                    ${index === 0 ? '<div class="text-green-400 text-sm font-medium">Next Up!</div>' : ''}
+                </div>
+            `).join('');
+        }
+
+        function updateOwnerDashboard() {
+            if (!isOwner) return;
+            
+            const data = db.getData();
+            const users = data.users || {};
+            const queue = data.queue || [];
+            const onlineUsers = data.onlineUsers || {};
+            
+            document.getElementById('totalUsers').textContent = Object.keys(users).length;
+            document.getElementById('queueLength').textContent = queue.length;
+            document.getElementById('onlineUsers').textContent = Object.keys(onlineUsers).length;
+            
+            // Update uptime
+            const serverStart = new Date(data.serverStartTime || new Date());
+            const uptime = Math.floor((new Date() - serverStart) / (1000 * 60 * 60));
+            document.getElementById('serverUptime').textContent = `${uptime}h`;
+            
+            const userActivityList = document.getElementById('userActivityList');
+            const usersList = Object.values(users).sort((a, b) => new Date(b.lastSeen) - new Date(a.lastSeen));
+            
+            userActivityList.innerHTML = usersList.map(user => `
+                <div class="enhanced-panel rounded-lg p-4 flex items-center justify-between ultra-smooth-transition hover:bg-white/10">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-3 h-3 rounded-full ${user.isOnline ? 'bg-green-400 animate-pulse' : 'bg-gray-400'}"></div>
+                        <div>
+                            <div class="text-white font-medium">${user.username}</div>
+                            <div class="text-blue-200 text-sm">
+                                ${user.isOnline ? 'Online now' : `Last seen ${formatTime(new Date(user.lastSeen))}`}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="text-blue-200 text-sm">
+                            ${queue.some(q => q.username === user.username) ? '🎮 In Queue' : '⏸️ Idle'}
+                        </div>
+                        ${user.username !== currentUser ? `<button onclick="kickUser('${user.username}')" class="text-red-400 hover:text-red-300 text-xs">Kick</button>` : ''}
+                    </div>
+                </div>
+            `).join('');
+            
+            // Update owner queue list
+            const ownerQueueList = document.getElementById('ownerQueueList');
+            if (queue.length === 0) {
+                ownerQueueList.innerHTML = '<div class="text-center text-blue-200 py-8">Queue is empty</div>';
+            } else {
+                ownerQueueList.innerHTML = queue.map((user, index) => `
+                    <div class="enhanced-panel rounded-lg p-4 flex items-center justify-between ultra-smooth-transition hover:bg-white/10">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-sm">
+                                ${index + 1}
+                            </div>
+                            <div>
+                                <div class="text-white font-medium">${user.username}</div>
+                                <div class="text-blue-200 text-sm">Joined ${formatTime(new Date(user.joinedAt))}</div>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2">
+                            ${index > 0 ? `<button onclick="moveUp('${user.username}')" class="text-green-400 hover:text-green-300 text-xs">↑ Up</button>` : ''}
+                            <button onclick="removeFromQueue('${user.username}')" class="text-red-400 hover:text-red-300 text-xs">Remove</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+        
+        // Owner control functions with database
+        function clearQueue() {
+            if (!isOwner) return;
+            db.clearQueue();
+            addSystemLog('ADMIN', 'Queue cleared by Sam');
+            showNotification('Queue cleared!', 'success');
+            updateDisplay();
+        }
+        
+        function startGameNight() {
+            if (!isOwner) return;
+            addSystemLog('ADMIN', 'Game Night started by Sam');
+            showNotification('🎮 Game Night has started!', 'success');
+            // Broadcast to all users
+            setTimeout(() => {
+                showNotification('🎉 Welcome to Game Night! Good luck everyone!', 'success');
+            }, 1000);
+        }
+        
+        function sendAnnouncement() {
+            if (!isOwner) return;
+            
+            // Create a custom prompt modal
+            const message = prompt('Enter announcement message:');
+            if (message && message.trim()) {
+                db.addAnnouncement(message.trim(), currentUser);
+                addSystemLog('ADMIN', `Announcement sent: ${message.trim()}`);
+                
+                // Show announcement banner with 3-second fade-in
+                showAnnouncementBanner(message.trim());
+            }
+        }
+        
+        function showAnnouncementBanner(message) {
+            const banner = document.getElementById('announcementBanner');
+            const text = document.getElementById('announcementText');
+            
+            text.textContent = `📢 Sam: ${message}`;
+            banner.classList.remove('hidden');
+            banner.classList.add('announcement-fade-in');
+            
+            // Adjust main app margin to account for banner
+            const mainApp = document.getElementById('mainApp');
+            const header = mainApp.querySelector('header');
+            header.style.marginTop = '70px';
+            
+            // Hide banner after 10 seconds
+            setTimeout(() => {
+                banner.style.opacity = '0';
+                banner.style.transform = 'translateY(-100%)';
+                
+                setTimeout(() => {
+                    banner.classList.add('hidden');
+                    banner.style.opacity = '1';
+                    banner.style.transform = 'translateY(0)';
+                    header.style.marginTop = '0';
+                }, 500);
+            }, 10000);
+        }
+        
+        function exportData() {
+            if (!isOwner) return;
+            const data = db.getData();
+            
+            const exportData = {
+                ...data,
+                exportTime: new Date().toISOString(),
+                exportedBy: currentUser
+            };
+            
+            const dataStr = JSON.stringify(exportData, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            
+            // Create temporary link and click it
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `gamenight-data-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            
+            addSystemLog('ADMIN', 'Data exported by Sam');
+            showNotification('Data exported successfully!', 'success');
+        }
+        
+        function kickUser(username) {
+            if (!isOwner || username === currentUser) return;
+            
+            db.setUserOffline(username);
+            
+            addSystemLog('ADMIN', `User ${username} kicked by Sam`);
+            showNotification(`${username} has been removed`, 'success');
+            updateDisplay();
+        }
+        
+        function moveUp(username) {
+            if (!isOwner) return;
+            
+            const data = db.getData();
+            const queue = data.queue || [];
+            const index = queue.findIndex(user => user.username === username);
+            
+            if (index > 0) {
+                // Swap with previous user
+                [queue[index - 1], queue[index]] = [queue[index], queue[index - 1]];
+                
+                // Update positions
+                queue.forEach((user, idx) => {
+                    user.position = idx + 1;
+                });
+                
+                db.saveData(data);
+                addSystemLog('ADMIN', `${username} moved up in queue by Sam`);
+                updateDisplay();
+            }
+        }
+        
+        function removeFromQueue(username) {
+            if (!isOwner) return;
+            
+            db.leaveQueue(username);
+            addSystemLog('ADMIN', `${username} removed from queue by Sam`);
+            showNotification(`${username} removed from queue`, 'success');
+            updateDisplay();
+        }
+        
+        function refreshUsers() {
+            if (!isOwner) return;
+            addSystemLog('ADMIN', 'User list refreshed by Sam');
+            updateDisplay();
+        }
+        
+        function addSystemLog(type, message) {
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = `[${timestamp}] [${type}] ${message}`;
+            systemLogs.push(logEntry);
+            
+            // Keep only last 50 logs
+            if (systemLogs.length > 50) {
+                systemLogs.shift();
+            }
+            
+            // Update display if owner panel is visible
+            if (isOwner) {
+                const logsContainer = document.getElementById('systemLogs');
+                if (logsContainer) {
+                    logsContainer.innerHTML = systemLogs.map(log => `<div>${log}</div>`).join('');
+                    logsContainer.scrollTop = logsContainer.scrollHeight;
+                }
+            }
+        }
+        
+        function clearLogs() {
+            if (!isOwner) return;
+            systemLogs = [];
+            document.getElementById('systemLogs').innerHTML = '<div>[SYSTEM] Logs cleared</div>';
+            addSystemLog('ADMIN', 'System logs cleared by Sam');
+        }
+
+        function updateButtonStates() {
+            if (!currentUser) return;
+            
+            const data = db.getData();
+            const inQueue = (data.queue || []).some(user => user.username === currentUser);
+            
+            if (inQueue) {
+                document.getElementById('joinBtn').classList.add('hidden');
+                document.getElementById('leaveBtn').classList.remove('hidden');
+            } else {
+                document.getElementById('joinBtn').classList.remove('hidden');
+                document.getElementById('leaveBtn').classList.add('hidden');
+            }
+        }
+
+        // Utility functions
+        function formatTime(date) {
+            const now = new Date();
+            const diff = now - date;
+            const minutes = Math.floor(diff / 60000);
+            
+            if (minutes < 1) return 'just now';
+            if (minutes < 60) return `${minutes}m ago`;
+            
+            const hours = Math.floor(minutes / 60);
+            if (hours < 24) return `${hours}h ago`;
+            
+            const days = Math.floor(hours / 24);
+            return `${days}d ago`;
+        }
+
+        // Close modals when clicking outside
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('fixed') && e.target.classList.contains('inset-0')) {
+                e.target.classList.add('hidden');
+            }
+        });
+
+        // FAQ functionality
+        function toggleFAQ(faqId) {
+            const content = document.getElementById(faqId + '-content');
+            const icon = document.getElementById(faqId + '-icon');
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Timezone and countdown functionality
+        function detectTimezone() {
+            // Get user's timezone
+            userTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            
+            // Try to get location info from timezone
+            const timezoneParts = userTimezone.split('/');
+            if (timezoneParts.length > 1) {
+                userLocation = timezoneParts[timezoneParts.length - 1].replace('_', ' ');
+            }
+            
+            // Get IP-based location (fallback)
+            fetch('https://ipapi.co/json/')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.city && data.country_name) {
+                        userLocation = `${data.city}, ${data.country_name}`;
+                    }
+                    updateTimezoneDisplay();
+                })
+                .catch(() => {
+                    updateTimezoneDisplay();
+                });
+        }
+        
+        function updateTimezoneDisplay() {
+            const timezoneInfo = document.getElementById('timezoneInfo');
+            if (userLocation) {
+                timezoneInfo.textContent = `🌍 Your location: ${userLocation} (${userTimezone})`;
+            } else {
+                timezoneInfo.textContent = `🌍 Your timezone: ${userTimezone}`;
+            }
+            
+            // Update local time display
+            updateLocalTimeDisplay();
+        }
+        
+        function updateLocalTimeDisplay() {
+            // Get next Saturday at 9 PM
+            const now = new Date();
+            const nextSaturday = new Date();
+            
+            // Find next Saturday
+            const daysUntilSaturday = (6 - now.getDay()) % 7;
+            if (daysUntilSaturday === 0 && now.getHours() >= 21) {
+                // If it's Saturday after 9 PM, get next Saturday
+                nextSaturday.setDate(now.getDate() + 7);
+            } else {
+                nextSaturday.setDate(now.getDate() + (daysUntilSaturday === 0 ? 7 : daysUntilSaturday));
+            }
+            
+            // Set to 9 PM
+            nextSaturday.setHours(21, 0, 0, 0);
+            
+            // Convert to user's local time
+            const localTime = nextSaturday.toLocaleTimeString([], {
+                hour: 'numeric',
+                minute: '2-digit',
+                hour12: true,
+                timeZone: userTimezone
+            });
+            
+            document.getElementById('localTime').textContent = localTime;
+        }
+
+        function startCountdown() {
+            function updateCountdown() {
+                const now = new Date();
+                const nextSaturday = new Date();
+                
+                // Find next Saturday at 9 PM
+                const daysUntilSaturday = (6 - now.getDay()) % 7;
+                if (daysUntilSaturday === 0 && now.getHours() >= 21) {
+                    // If it's Saturday after 9 PM, get next Saturday
+                    nextSaturday.setDate(now.getDate() + 7);
+                } else {
+                    nextSaturday.setDate(now.getDate() + (daysUntilSaturday === 0 ? 7 : daysUntilSaturday));
+                }
+                
+                // Set to 9 PM
+                nextSaturday.setHours(21, 0, 0, 0);
+                
+                const timeLeft = nextSaturday - now;
+                
+                if (timeLeft > 0) {
+                    const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+                    
+                    document.getElementById('countdownDays').textContent = days;
+                    document.getElementById('countdownHours').textContent = hours;
+                    document.getElementById('countdownMinutes').textContent = minutes;
+                    document.getElementById('countdownSeconds').textContent = seconds;
+                } else {
+                    // Event has started or passed
+                    document.getElementById('countdownDays').textContent = '0';
+                    document.getElementById('countdownHours').textContent = '0';
+                    document.getElementById('countdownMinutes').textContent = '0';
+                    document.getElementById('countdownSeconds').textContent = '0';
+                }
+            }
+            
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.fixed.inset-0').forEach(modal => {
+                    modal.classList.add('hidden');
+                });
+            }
+        });
+
+        // Start real-time updates
+        setInterval(updateDisplay, 2000);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96c96a59a7c593f8',t:'MTc1NDc2NTE3OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
